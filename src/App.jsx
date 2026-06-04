@@ -231,7 +231,7 @@ const BoardParcours = () => (
 );
 
 const BoardFuenfFuenf = () => (
-  <TacticBrd id="ff" label="5v5 Probespiel – Grundaufstellung (kein Torwart)">
+  <TacticBrd id="ff" label="5v5 Probespiel – 4+1 Format (4 Feldspieler + 1 Torwart)">
     <line x1={160} y1={9} x2={160} y2={171} stroke="rgba(255,255,255,0.28)" strokeWidth={1} strokeDasharray="4,3" />
     <circle cx={160} cy={90} r={28} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={1} strokeDasharray="4,3" />
     <GorV x={9} y={90} s={30} /><GorV x={311} y={90} s={30} />
@@ -406,13 +406,61 @@ const BoardOlympia = () => (
   </TacticBrd>
 );
 
+const BoardTorwart = () => (
+  <TacticBrd id="tw" label="TW Raumgewinnung – Torwart kommt entgegen, verkürzt den Schusswinkel">
+    <rect x={9} y={68} width={8} height={44} fill="rgba(255,255,255,0.1)" stroke="white" strokeWidth={2.5} rx={1.5}/>
+    <Dot x={28} y={90} c="#22c55e" t="TW"/>
+    <ML x1={38} y1={90} x2={75} y2={90} id="tw"/>
+    <circle cx={85} cy={90} r={10} fill="none" stroke="#22c55e" strokeWidth={1.5} strokeDasharray="3,2"/>
+    <Tx x={85} y={115} text="Raumgewinnung!" size={7} col="#86efac"/>
+    <Dot x={220} y={90} c="#ef4444" t="ST"/>
+    <Bll x={205} y={90}/>
+    <ML x1={210} y1={90} x2={100} y2={90} id="tw"/>
+    <line x1={85} y1={90} x2={9} y2={68} stroke="rgba(255,255,255,0.2)" strokeWidth={1} strokeDasharray="3,3"/>
+    <line x1={85} y1={90} x2={9} y2={112} stroke="rgba(255,255,255,0.2)" strokeWidth={1} strokeDasharray="3,3"/>
+    <line x1={220} y1={90} x2={9} y2={68} stroke="rgba(248,113,113,0.2)" strokeWidth={1} strokeDasharray="3,3"/>
+    <line x1={220} y1={90} x2={9} y2={112} stroke="rgba(248,113,113,0.2)" strokeWidth={1} strokeDasharray="3,3"/>
+    <Tx x={160} y={148} text="TW kommt entgegen → Schusswinkel für Stürmer wird kleiner" size={6.5}/>
+    <rect x={240} y={20} width={68} height={38} rx={4} fill="rgba(34,197,94,0.1)" stroke="#22c55e" strokeWidth={0.5}/>
+    <Tx x={274} y={33} text="TW-Tipp" size={7} col="#86efac"/>
+    <Tx x={274} y={44} text="Knie leicht" size={6.5}/>
+    <Tx x={274} y={53} text="gebeugt!" size={6.5}/>
+  </TacticBrd>
+);
+
+const BoardTWFangen = () => (
+  <TacticBrd id="tf" label="TW Grundstellung & Fangen – Flach · Mittel · Hoch">
+    <rect x={130} y={10} width={60} height={30} fill="rgba(255,255,255,0.07)" stroke="white" strokeWidth={2.5} rx={1.5}/>
+    <Dot x={160} y={24} c="#22c55e" t="TW"/>
+    <line x1={107} y1={75} x2={213} y2={75} stroke="rgba(255,255,255,0.15)" strokeWidth={1} strokeDasharray="3,3"/>
+    <line x1={107} y1={125} x2={213} y2={125} stroke="rgba(255,255,255,0.15)" strokeWidth={1} strokeDasharray="3,3"/>
+    <Tx x={55} y={72} text="① Flach" col="#22c55e" size={8}/>
+    <Tx x={55} y={83} text="Stürzen +" size={7}/>
+    <Tx x={55} y={93} text="Sichern" size={7}/>
+    <Tx x={55} y={115} text="② Mittel" col="#fbbf24" size={8}/>
+    <Tx x={55} y={126} text="Fangen od." size={7}/>
+    <Tx x={55} y={136} text="Fausten" size={7}/>
+    <Tx x={55} y={158} text="③ Hoch" col="#ef4444" size={8}/>
+    <Tx x={55} y={169} text="Abfangen" size={7}/>
+    <rect x={265} y={75} width={38} height={24} rx={4} fill="rgba(124,58,237,0.3)" stroke="#7c3aed" strokeWidth={1}/>
+    <Tx x={284} y={85} text="TR" size={8} col="#c4b5fd"/>
+    <Tx x={284} y={95} text="schießt" size={7} col="white"/>
+    <SL x1={265} y1={79} x2={192} y2={48} id="tf"/>
+    <SL x1={265} y1={87} x2={192} y2={24} id="tf"/>
+    <SL x1={265} y1={95} x2={192} y2={15} id="tf"/>
+    <Dot x={80} y={155} c="#3b82f6" t="K2"/>
+    <ML x1={90} y1={148} x2={138} y2={28} id="tf"/>
+    <Tx x={80} y={170} text="Rotation alle 2 Min" size={6.5} col="rgba(255,255,255,0.4)"/>
+  </TacticBrd>
+);
+
 const BOARDS = {
   funino: BoardFunino, dreieck: BoardDreieck, koenig: BoardKoenig,
   passblitz: BoardPassblitz, sprint: BoardSprint, huetchen: BoardHuetchen,
   eins1: BoardEinsEins, parcours: BoardParcours, fuenf5: BoardFuenfFuenf,
   schuss: BoardSchuss, slalom: BoardSlalom, laufschule: BoardLaufschule,
   pressing: BoardPressing, elfmeter: BoardElfmeter, trick: BoardTrick,
-  olympia: BoardOlympia,
+  olympia: BoardOlympia, torwart: BoardTorwart, twfangen: BoardTWFangen,
 };
 
 /* ═══════════════════════════════════════════════════════════════
@@ -423,10 +471,10 @@ const weeks = [
     week: 1, theme: "Ballgefühl & Koordination", focus: "Grundlagen schaffen", color: "#22c55e",
     sessions: [
       {
-        day: "Montag", title: "Ballbeherrschung & Gleichgewicht", duration: "60 Min", icon: "⚽",
+        day: "Montag", title: "Ballbeherrschung & Gleichgewicht", duration: "90 Min", icon: "⚽",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Dribbling-Dschungel", duration: "5 Min", desc: "Jedes Kind hat einen Ball. Freies Dribbeln im markierten Feld. Auf Signal: Stoppen, Drehen, Tempo wechseln.", tip: "🏅 Motivation: 'Wer schafft 10 Richtungswechsel in 30 Sekunden?'", athletic: true },
               { name: "Zahlen-Dribbeln", duration: "5 Min", desc: "Kinder dribbeln frei. Trainer ruft eine Zahl → Kinder bilden in dieser Größe Gruppen. Letzter zahlt Liegestütz-Pässe!", tip: "🧠 Fördert: Reaktion, Laufbereitschaft, soziales Miteinander", athletic: true },
@@ -434,15 +482,16 @@ const weeks = [
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "Technik & Spiel", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Technik & Spiel", tagColor: "#3b82f6",
             exercises: [
               { name: "Ball-Jonglage Staffel", duration: "8 Min", desc: "Station 1: Ball auf dem Fuß balancieren. Station 2: Hochhalten (Knie erlaubt!). Station 3: Ball an der Wand prellen. Rotation alle 2 Min.", tip: "💡 Beide Füße fordern – bilaterale Koordination nach UEFA-Standard", athletic: false },
               { name: "König des Kreises", duration: "12 Min", desc: "1v1 im kleinen Kreis (3m Durchmesser). Wer den Ball aus dem Kreis dribbelt oder hält den Ball länger = Sieger. Direkte Rückmeldung!", tip: "🔑 Fördert: Dribbling, Körpereinsatz, Laufbereitschaft", athletic: true, board: "koenig" },
-              { name: "FUNiño 3v3", duration: "15 Min", desc: "3 gegen 3 auf 4 Mini-Tore (DFB-Empfehlung). Kein Torwart. Viele Torabschlüsse, viele Erfolgserlebnisse. Wechsel alle 5 Min.", tip: "🌟 DFB-Standard: Maximale Ballkontakte pro Kind", athletic: false, board: "funino" },
+              { name: "FUNiño 3v3", duration: "15 Min", desc: "3 gegen 3 auf 4 Mini-Tore (DFB-Empfehlung). 4 Mini-Tore, kein Torwart (FUNiño-Format). Viele Torabschlüsse, viele Erfolgserlebnisse. Wechsel alle 5 Min.", tip: "🌟 DFB-Standard: Maximale Ballkontakte pro Kind", athletic: false, board: "funino" },
+              { name: "🧤 TW Grundstellung & Fangen", duration: "10 Min", desc: "Rotation: 1 Kind im Tor, Trainer schießt abwechselnd flach, mittig und hoch. Torwart übt: Knie gebeugt, Hände vor dem Körper. Nach 2 Min Wechsel – jedes Kind kommt ins Tor!", tip: "🧤 4+1 Format: Jedes Kind lernt Torwart-Grundlagen · beide Seiten gleich trainieren", athletic: false, board: "twfangen" },
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Spielspaß", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Spielspaß", tagColor: "#ec4899",
             exercises: [
               { name: "Schwanzfangen", duration: "8 Min", desc: "Leibchen hinten am Hosenbund. Jeder schützt seinen 'Schwanz' und versucht andere zu klauen. Wer am Ende noch einen hat, gewinnt.", tip: "😄 Spaßfaktor hoch – endet immer mit Jubel!", athletic: true },
               { name: "Abschluss-Kreis", duration: "2 Min", desc: "Kurzes Feedback vom Trainer. Was hat heute gut geklappt? Was üben wir nächstes Mal?", tip: "💬 Positive Verstärkung ist entscheidend in diesem Alter", athletic: false },
@@ -451,25 +500,25 @@ const weeks = [
         ],
       },
       {
-        day: "Mittwoch", title: "Athletik & Laufbereitschaft", duration: "60 Min", icon: "🏃",
+        day: "Mittwoch", title: "Athletik & Laufbereitschaft", duration: "90 Min", icon: "🏃",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Laufschule mit Ball", duration: "8 Min", desc: "4 Stationen à 2 Min: Seitwärtslaufen mit Ball, Anfersen mit Ball in der Hand, Kniehebelauf mit Ball dribbeln, Rückwärtslaufen mit Zupass.", tip: "⚡ Athletik: Lauftechnik + Ballkontakt kombiniert (US Soccer Framework)", athletic: true, board: "laufschule" },
               { name: "Verfolgungsjagd", duration: "7 Min", desc: "In Paaren: Einer dribbelt, einer jagt ohne Ball. Abstand: 2 Meter. Auf Signal tauschen. Dribbelndes Kind darf Richtung wechseln.", tip: "🏃 Laufbereitschaft spielerisch fördern", athletic: true },
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "Athletik & Spiel", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Athletik & Spiel", tagColor: "#3b82f6",
             exercises: [
               { name: "Koordinationsleiter + Ball", duration: "10 Min", desc: "Koordinationsleiter (oder Hütchen): Einbeiniger Sprung, Seitwärtshüpfer, Doppelschritt. Anschließend Ball-Annahme vom Trainer.", tip: "💪 Athletik: Sprungkraft, Gleichgewicht, Reaktion", athletic: true, board: "parcours" },
               { name: "Hütchen-Sprint-Spiel", duration: "10 Min", desc: "5 Hütchen in verschiedenen Farben aufgestellt. Trainer ruft Farbe → Kinder sprinten zum Hütchen, dribbeln zurück. Wer zuerst zurück ist, bekommt Punkt.", tip: "🎯 Reaktionsschnelligkeit + Laufbereitschaft + Dribbling", athletic: true, board: "huetchen" },
-              { name: "4v4 Pressing-Spiel", duration: "15 Min", desc: "4 gegen 4. Mannschaft ohne Ball muss aggressiv pressen → Laufbereitschaft durch Spielform. Kleine Tore, kein Torwart.", tip: "🌟 Laufbereitschaft entsteht durch Spielfreude, nicht durch Pflicht!", athletic: true, board: "pressing" },
+              { name: "4v4 Pressing-Spiel", duration: "15 Min", desc: "4 gegen 4. Mannschaft ohne Ball muss aggressiv pressen → Laufbereitschaft durch Spielform. Kleine Tore, 4+1 Format · mit Torwart.", tip: "🌟 Laufbereitschaft entsteht durch Spielfreude, nicht durch Pflicht!", athletic: true, board: "pressing" },
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Spaß & Entspannung", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Spaß & Entspannung", tagColor: "#ec4899",
             exercises: [
               { name: "Roboter & Mensch", duration: "8 Min", desc: "Zwei Teams: Roboter (steif, geradeaus) vs. Menschen (frei). Menschen dribbeln an Robotern vorbei. Nach 2 Min tauschen.", tip: "😂 Garantiertes Lachen – Kinder spielen das immer wieder gern", athletic: false },
               { name: "Cool-Down Kreis", duration: "2 Min", desc: "Leichtes Ausschütteln. Jedes Kind sagt ein Wort, das den heutigen Tag beschreibt.", tip: "❤️ Emotionale Bindung ans Training stärken", athletic: false },
@@ -478,17 +527,17 @@ const weeks = [
         ],
       },
       {
-        day: "Freitag", title: "Spielform & Matchvorbereitung", duration: "60 Min", icon: "🏆",
+        day: "Freitag", title: "Spielform & Matchvorbereitung", duration: "90 Min", icon: "🏆",
         phases: [
           {
-            name: "🔥 Aktivierung (12 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Freies Spiel Warmup", duration: "5 Min", desc: "Jedes Kind hat einen Ball. Freies Erkunden – kein Coaching! Kinder sollen sich selbst warm spielen. (FIFA Play-Practice-Play)", tip: "🌍 FIFA-Methodik: Spielen zuerst, dann lernen", athletic: false },
               { name: "Fangt den Trainer!", duration: "7 Min", desc: "Trainer dribbelt mit Ball, Kinder versuchen ihm den Ball wegzunehmen. Wenn er weg ist: Trainer holt sich einen zurück.", tip: "😄 Trainer als Zielperson = maximale Motivation", athletic: true },
             ],
           },
           {
-            name: "🎯 Hauptteil (38 Min)", tag: "Taktik & Wettkampf", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Taktik & Wettkampf", tagColor: "#3b82f6",
             exercises: [
               { name: "Passstaffel 'Blitz-Pass'", duration: "8 Min", desc: "In Dreiergruppen: A passt zu B, B zu C, C schießt aufs Tor. Dann Rotation. Beide Füße, kurze Distanz (5m).", tip: "⚡ Einfache Spielzüge für das Wochenend-Match üben", athletic: false, board: "passblitz" },
               { name: "Elfmeter-Turnier", duration: "10 Min", desc: "Jedes Kind schießt 3 Mal. Torwart aus den eigenen Reihen. Jubeln ist Pflicht! Wer trifft bekommt Extrapunkt.", tip: "💯 Abschluss-Training + Selbstvertrauen aufbauen", athletic: false },
@@ -496,7 +545,7 @@ const weeks = [
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Match-Prep", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Match-Prep", tagColor: "#ec4899",
             exercises: [
               { name: "Team-Ritual", duration: "5 Min", desc: "Gemeinsamer Schlachtruf erfinden. Kurze Ansprache über das Wochenend-Match. Was ist unser Ziel? → Spaß haben!", tip: "🤝 Teamgeist & Vorfreude auf das Spiel wecken", athletic: false },
               { name: "Wunsch-Übung der Kinder", duration: "5 Min", desc: "Die Kinder dürfen abstimmen: Was wollen wir am Ende noch mal machen?", tip: "❤️ Autonomie fördert intrinsische Motivation (Sportwiss. Standard)", athletic: false },
@@ -510,25 +559,26 @@ const weeks = [
     week: 2, theme: "Passspiel & Raumnutzung", focus: "Zusammenspiel entwickeln", color: "#3b82f6",
     sessions: [
       {
-        day: "Montag", title: "Innenspann-Pass & Ballkontrolle", duration: "60 Min", icon: "🎯",
+        day: "Montag", title: "Innenspann-Pass & Ballkontrolle", duration: "90 Min", icon: "🎯",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Balljonglage-Challenge", duration: "8 Min", desc: "Wer schafft 5 mal Hochhalten? Dann 10? Knie & Fuß erlaubt. Eigene Rekorde schlagen. Kein Vergleich mit anderen!", tip: "🏅 Individuelle Zielsetzung → motiviert nachhaltig", athletic: false },
               { name: "Katze & Maus (mit Ball)", duration: "7 Min", desc: "In 4er-Gruppen: 3 passen sich den Ball zu, 1 versucht ihn abzufangen. Wer den Ball verliert, wird zur Maus.", tip: "🐱 Passspiel + Reaktion + viel Spaß", athletic: true },
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "Technik & Taktik", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Technik & Taktik", tagColor: "#3b82f6",
             exercises: [
               { name: "Innenspann-Schule", duration: "10 Min", desc: "In Paaren, 5m Abstand. Passspiel mit Innenspann. Checkliste: Standbein neben Ball, Fuß außen aufdrehen, Kontakt Mitte des Balls. Dann auf 8m vergrößern.", tip: "💡 Beide Füße! Nach 5 Pässen Fuß wechseln (bilaterale Entwicklung)", athletic: false },
               { name: "Dreiecks-Passen", duration: "10 Min", desc: "Dreiergruppen stehen in Dreieck (5m). Ball läuft im Dreieck herum. Variation: Ballnehmer dreht sich und passt rückwärts.", tip: "⚡ Raumverständnis + erster Ballkontakt trainieren", athletic: false, board: "dreieck" },
               { name: "Passspiel-Spiel 4v4", duration: "15 Min", desc: "4 gegen 4. Vor jedem Torschuss muss mindestens 1 Pass gespielt werden. Tore nach 2 Pässen = doppelte Punkte!", tip: "🌟 Passspiel spielerisch in Wettkampfform einbauen", athletic: false },
+              { name: "🧤 TW im Spielaufbau (4+1)", duration: "10 Min", desc: "5v5 im 4+1 Format. TW macht den Anstoß mit Abwurf/Einwurf. Ziel: Ball schnell zu freiem Mitspieler. Torwart-Tipp: Unterhändig für kurze Pässe, überhändig für weite Zuspiele.", tip: "🎯 TW ist der erste Spieler im Aufbau – aktiv einbinden!", athletic: false },
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Spielspaß", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Spielspaß", tagColor: "#ec4899",
             exercises: [
               { name: "Torwand-Wettbewerb", duration: "8 Min", desc: "Kleine Torwand (oder Hütchen-Tore). Jeder hat 3 Versuche. Punktevergabe. Team-Jubel nach jedem Treffer!", tip: "😄 Abschluss mit Erfolgserlebnis = Kinder kommen gern wieder", athletic: false },
               { name: "Abschluss-Kreis", duration: "2 Min", desc: "Lob & Ausblick.", tip: "", athletic: false },
@@ -537,17 +587,17 @@ const weeks = [
         ],
       },
       {
-        day: "Mittwoch", title: "Speed & Ausdauer spielerisch", duration: "60 Min", icon: "⚡",
+        day: "Mittwoch", title: "Speed & Ausdauer spielerisch", duration: "90 Min", icon: "⚡",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Tierisches Aufwärmen", duration: "8 Min", desc: "Trainer ruft Tier → Kinder imitieren Bewegung: Krebs (rückwärts), Känguru (Sprünge), Gepard (Sprint), Elefant (langsam & groß). Alle mit Ball!", tip: "😂 Fantasie + Koordination + Aufwärmen = perfekter Mix", athletic: true },
               { name: "Ampel-Dribbling", duration: "7 Min", desc: "Rot = Stopp, Gelb = Zeitlupe, Grün = Sprint mit Ball. Kinder dribbeln frei durchs Feld. Trainer als 'Ampel'.", tip: "🚦 Reaktionstraining + Laufbereitschaft spielerisch", athletic: true },
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "Ausdauer & Schnelligkeit", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Ausdauer & Schnelligkeit", tagColor: "#3b82f6",
             exercises: [
               { name: "Sprint-Staffel Wettbewerb", duration: "10 Min", desc: "2 Teams. Sprint um Hütchen herum mit Ball, zurück passen zum nächsten. Siegerteam bekommt Wunsch-Spielform am Ende.", tip: "🏃 Laufbereitschaft durch Wettkampf steigern – nie durch Drill!", athletic: true, board: "sprint" },
               { name: "Yoga-Football", duration: "8 Min", desc: "Balance-Übungen: Einbeiniger Stand mit Ball auf dem Fuß, Ball hinter dem Rücken im Einbeinstand, Ballübertrag Fuß zu Fuß.", tip: "🧘 Gleichgewicht & Körperwahrnehmung (athletische Basisentwicklung)", athletic: true },
@@ -555,7 +605,7 @@ const weeks = [
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Spaß", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Spaß", tagColor: "#ec4899",
             exercises: [
               { name: "Brennball mit Ball", duration: "8 Min", desc: "Klassischer Brennball, aber Werfen durch Schießen ersetzt. Ball muss ins Feld geschossen werden statt geworfen.", tip: "🔥 Kinderlieblingsspiel = hohe Laufbereitschaft ohne Merken", athletic: true },
               { name: "Cool-Down", duration: "2 Min", desc: "Ausschütteln & Lob.", tip: "", athletic: false },
@@ -564,17 +614,17 @@ const weeks = [
         ],
       },
       {
-        day: "Freitag", title: "Freie Spielformen & Kreativität", duration: "60 Min", icon: "🎨",
+        day: "Freitag", title: "Freie Spielformen & Kreativität", duration: "90 Min", icon: "🎨",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Kinder erfinden Übung", duration: "8 Min", desc: "Jede Gruppe von 3 erfindet eine eigene Aufwärmübung und zeigt sie dem Team. Alle machen mit!", tip: "🧠 Kreativität & Eigeninitiative – höchstes Ziel in U9!", athletic: false },
               { name: "Dribbling-Tanz", duration: "7 Min", desc: "Musik an! Kinder dribbeln zu Musik. Bei Musik-Stop: Ball stoppen + einfrieren. Trainer lobt witzigste Pose.", tip: "🎵 Rhythmusgefühl + Ballkontrolle = perfekte Kombination", athletic: false },
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "Kreativspiel", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Kreativspiel", tagColor: "#3b82f6",
             exercises: [
               { name: "Straßenfußball", duration: "15 Min", desc: "Kinder spielen frei. Keine taktischen Anweisungen. Eigene Regeln erlaubt. Trainer beobachtet nur & lobt kreative Aktionen.", tip: "🌍 Straßenfußball-Methode: Beste Schule für Ballgefühl & Kreativität", athletic: false },
               { name: "Trick-Show", duration: "10 Min", desc: "Jedes Kind darf 1 Trick zeigen (egal welchen!). Team applaudiert. Trainer zeigt dann 1 neuen Trick (Übersteiger, Roulette, etc.).", tip: "⭐ Selbstvertrauen + Freude am Ball = langfristige Bindung", athletic: false },
@@ -582,7 +632,7 @@ const weeks = [
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Teambuilding", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Teambuilding", tagColor: "#ec4899",
             exercises: [
               { name: "Woche zusammenfassen", duration: "5 Min", desc: "Was haben wir diese Woche gelernt? Kinder berichten. Kein Richtig oder Falsch.", tip: "💬 Reflexion fördert langfristiges Lernen", athletic: false },
               { name: "Wochenend-Stimmung", duration: "5 Min", desc: "Gemeinsamer Schlachtruf. Trainer: 'Unser Ziel ist, Spaß zu haben und alles zu geben!'", tip: "❤️ Match-Freude wecken, kein Erfolgsdruck!", athletic: false },
@@ -596,25 +646,26 @@ const weeks = [
     week: 3, theme: "Torschuss & 1v1", focus: "Zweikampf und Abschluss", color: "#f59e0b",
     sessions: [
       {
-        day: "Montag", title: "Schuss-Technik & Torabschluss", duration: "60 Min", icon: "🥅",
+        day: "Montag", title: "Schuss-Technik & Torabschluss", duration: "90 Min", icon: "🥅",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Torjäger-Warm-Up", duration: "8 Min", desc: "Jedes Kind dribbelt zum Tor, schießt, holt Ball zurück. Freie Schuss-Zone. Kein Kommentar zur Technik – erst spielen lassen.", tip: "🔫 Schuss-Freude zuerst wecken, dann verfeinern", athletic: false },
               { name: "Torwart-Challenge", duration: "7 Min", desc: "Rotation: 1 Kind im Tor, alle anderen schießen der Reihe nach. Torwart zählt seine Paraden. Dann Wechsel.", tip: "🧤 Torhüter-Grundlagen spielerisch einbauen", athletic: false },
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "Schuss-Technik", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Schuss-Technik", tagColor: "#3b82f6",
             exercises: [
               { name: "Schuss-Stationen", duration: "12 Min", desc: "3 Stationen à 4 Min: (1) Schuss aus der Bewegung, (2) Schuss nach Dribbling, (3) Schuss nach Zuspiel. Beide Füße!", tip: "💡 Schuss-Technik: Innenrist für Genauigkeit, Spann für Power", athletic: false, board: "schuss" },
               { name: "Elfmeter-König", duration: "8 Min", desc: "Turnier-Format. Jeder gegen jeden. Wer trifft kommt eine Runde weiter. Letzter bekommt lustigen Titel 'Elfmeter-König'.", tip: "😄 Selbstvertrauen durch Erfolgserlebnisse", athletic: false, board: "elfmeter" },
+              { name: "🧤 TW 1v1 – Raumgewinnung", duration: "10 Min", desc: "1 Stürmer startet von der Mittellinie, TW kommt entgegen. Wer gewinnt mehr Duelle? TW-Tipp: Nicht auf der Linie warten – Winkel verkürzen! Rotation alle 2 Min.", tip: "🏃 TW kommt mutig raus → kleinerer Schusswinkel für Stürmer", athletic: true, board: "torwart" },
               { name: "Tor-Spiel 3v3", duration: "15 Min", desc: "3 gegen 3. Viele Tore möglich → viele Torschüsse. Nach Tor Einwurf-Tor neu beginnen. Maximal 3 Sekunden Ball halten.", tip: "⚽ Druckschuss unter Spielbedingungen", athletic: false },
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Spaß", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Spaß", tagColor: "#ec4899",
             exercises: [
               { name: "Penalty Shootout Drama", duration: "8 Min", desc: "Theatralische Elfmeter: Kinder müssen vor dem Schuss 'dramatisch' zelebrieren. Beste Performance gewinnt Extrapunkt!", tip: "😂 Pele, Ronaldo, Messi – Kinder lieben Nachahmung", athletic: false },
               { name: "Abschluss", duration: "2 Min", desc: "Lob & Ausblick.", tip: "", athletic: false },
@@ -623,17 +674,17 @@ const weeks = [
         ],
       },
       {
-        day: "Mittwoch", title: "1v1 Dribbling & Zweikampf", duration: "60 Min", icon: "⚔️",
+        day: "Mittwoch", title: "1v1 Dribbling & Zweikampf", duration: "90 Min", icon: "⚔️",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Spiegeltraining", duration: "8 Min", desc: "In Paaren gegenüber. Einer macht Bewegungen vor, anderer spiegelt (mit Ball). Wechsel nach 1 Min.", tip: "👁️ Reaktion + Koordination + Spaß = perfektes Aufwärmen", athletic: true },
               { name: "Haifisch-Spiel", duration: "7 Min", desc: "Alle Kinder mit Ball im Feld. 2 'Haie' ohne Ball. Haie versuchen Bälle aus dem Feld zu schießen. Wer Ball verliert, wird Hai.", tip: "🦈 Ballschutz + Dribbling unter Druck", athletic: true },
             ],
           },
           {
-            name: "🎯 Hauptteil (35 Min)", tag: "1v1 Technik", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "1v1 Technik", tagColor: "#3b82f6",
             exercises: [
               { name: "Trick-Schule", duration: "10 Min", desc: "Trainer zeigt: Übersteiger, Körpertäuschung, Stop & Go. Kinder üben in Paaren gegen passiven Gegner. Kein echter Druck!", tip: "🌟 Trick-Lernen: erst langsam, dann mit Tempo", athletic: false, board: "trick" },
               { name: "1v1 Türme", duration: "10 Min", desc: "Schmales Feld (5x10m). 1 gegen 1 auf 2 Mini-Tore. Wer 3 Tore schießt, bleibt. Verlierer geht zu nächstem Gegner. Intensive Wiederholung!", tip: "💪 Zweikampfstärke + Laufbereitschaft", athletic: true, board: "eins1" },
@@ -641,7 +692,7 @@ const weeks = [
             ],
           },
           {
-            name: "🎮 Ausklang (10 Min)", tag: "Spaß", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Spaß", tagColor: "#ec4899",
             exercises: [
               { name: "Freestyle-Runde", duration: "8 Min", desc: "Jedes Kind zeigt den coolsten Trick den es kennt. Publikum zählt laut mit. Alle sind Gewinner!", tip: "⭐ Mut & Kreativität belohnen", athletic: false },
               { name: "Abschluss", duration: "2 Min", desc: "Lob & Ausblick.", tip: "", athletic: false },
@@ -650,25 +701,26 @@ const weeks = [
         ],
       },
       {
-        day: "Freitag", title: "Matchvorbereitung & Spielfreude", duration: "60 Min", icon: "🌟",
+        day: "Freitag", title: "Matchvorbereitung & Spielfreude", duration: "90 Min", icon: "🌟",
         phases: [
           {
-            name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
+            name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b",
             exercises: [
               { name: "Leibchenklauen", duration: "8 Min", desc: "Jeder hat ein Leibchen hinten eingesteckt. Alle versuchen andere Leibchen zu klauen, eigenes zu schützen. Mit Ball!", tip: "😄 Hoher Spaßfaktor + Laufbereitschaft ohne Auftrag", athletic: true },
               { name: "Koordinations-Parcours", duration: "7 Min", desc: "Mini-Parcours: Hütchen umrunden, Stange durch die Beine, Sprint, Abschluss. Beide Füße beim Abschluss!", tip: "⚡ Koordination + Abschluss kombiniert", athletic: true },
             ],
           },
           {
-            name: "🎯 Hauptteil (38 Min)", tag: "Match-Simulation", tagColor: "#3b82f6",
+            name: "🎯 Hauptteil (50 Min)", tag: "Match-Simulation", tagColor: "#3b82f6",
             exercises: [
               { name: "Freier Taktik-Block", duration: "8 Min", desc: "Trainer gibt kurz (max. 3 Min!) Hinweise zum Wochenend-Format. Dann ausprobieren lassen. Kein Druck auf Ergebnisse.", tip: "💡 U9 braucht keine Taktik-Vorlesung – nur kurze, klare Bilder", athletic: false },
-              { name: "Großes Probespiel", duration: "25 Min", desc: "5v5 oder 6v6. Wie am Wochenende. Echte Regeln, echter Schiedsrichter (Trainer). Kinder übernehmen schrittweise Verantwortung.", tip: "🏆 Match-Simulation gibt Selbstvertrauen", athletic: false, board: "fuenf5" },
+              { name: "Großes Probespiel (4+1)", duration: "25 Min", desc: "5v5 im 4+1 Format (4 Feldspieler + 1 Torwart). Wie am Wochenende. Echte Regeln, TW-Rotation alle 8 Min. Trainer pfeift, Kinder entscheiden.", tip: "🏆 Match-Simulation im echten 4+1 Format · TW fair rotieren", athletic: false, board: "fuenf5" },
+              { name: "🧤 TW-Wechsel im laufenden Spiel", duration: "8 Min", desc: "Im 4+1 Spielformat: TW-Position wechselt alle 5 Min automatisch. Kind das raus kommt = frische Beine im Feld. Trainer beobachtet: Wer übernimmt Verantwortung?", tip: "🔄 Jedes Kind muss TW-Erfahrung machen – fair rotieren!", athletic: false },
               { name: "Freischuss-Wettbewerb", duration: "5 Min", desc: "Jedes Kind hat 2 Freischüsse von der Mittellinie. Bester Schuss des Abends gewinnt.", tip: "🎯 Spielschluss mit Erfolgserlebnis", athletic: false },
             ],
           },
           {
-            name: "🎮 Ausklang (7 Min)", tag: "Match-Freude", tagColor: "#ec4899",
+            name: "🎮 Ausklang (20 Min)", tag: "Match-Freude", tagColor: "#ec4899",
             exercises: [
               { name: "Team-Ritual + Schlachtruf", duration: "5 Min", desc: "Gemeinsamer Kreis. Trainer: 'Was ist unser Ziel morgen?' Kinder: 'Spaß haben!' Schlachtruf und ab!", tip: "❤️ Vorfreude ist die beste Match-Vorbereitung in U9", athletic: false },
               { name: "Abschluss", duration: "2 Min", desc: "Jedes Kind wird namentlich gelobt.", tip: "", athletic: false },
@@ -682,27 +734,27 @@ const weeks = [
     week: 4, theme: "Ganzheitliche Wiederholung", focus: "Festigen & Spaß maximieren", color: "#ec4899",
     sessions: [
       {
-        day: "Montag", title: "Ballbeherrschungs-Meisterschaft", duration: "60 Min", icon: "🎭",
+        day: "Montag", title: "Ballbeherrschungs-Meisterschaft", duration: "90 Min", icon: "🎭",
         phases: [
-          { name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b", exercises: [{ name: "Lieblings-Aufwärmen abstimmen", duration: "15 Min", desc: "Kinder wählen ihr Lieblings-Aufwärmspiel der letzten Wochen. Demokratisch abgestimmt!", tip: "🗳️ Mitbestimmung = Eigenverantwortung", athletic: false }] },
-          { name: "🎯 Hauptteil (35 Min)", tag: "Beste Übungen", tagColor: "#3b82f6", exercises: [{ name: "Top 3 der Wochen 1–3", duration: "35 Min", desc: "Kinder nennen Lieblings-Übungen. Top 3 werden heute gespielt. Rotation alle 10 Min.", tip: "🌟 Wiederholen festigt Lerneffekte (Sportwiss. Standard)", athletic: false }] },
-          { name: "🎮 Ausklang (10 Min)", tag: "Urkunden", tagColor: "#ec4899", exercises: [{ name: "Auszeichnungs-Runde", duration: "10 Min", desc: "Jedes Kind bekommt eine Auszeichnung: Bester Dribbler, Schnellster, Lustigster Jubel, Fairplay-Award usw.", tip: "🏅 Jedes Kind verdient Anerkennung", athletic: false }] },
+          { name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b", exercises: [{ name: "Lieblings-Aufwärmen abstimmen", duration: "15 Min", desc: "Kinder wählen ihr Lieblings-Aufwärmspiel der letzten Wochen. Demokratisch abgestimmt!", tip: "🗳️ Mitbestimmung = Eigenverantwortung", athletic: false }] },
+          { name: "🎯 Hauptteil (50 Min)", tag: "Beste Übungen", tagColor: "#3b82f6", exercises: [{ name: "Top 3 der Wochen 1–3", duration: "35 Min", desc: "Kinder nennen Lieblings-Übungen. Top 3 werden heute gespielt. Rotation alle 10 Min.", tip: "🌟 Wiederholen festigt Lerneffekte (Sportwiss. Standard)", athletic: false }] },
+          { name: "🎮 Ausklang (20 Min)", tag: "Urkunden", tagColor: "#ec4899", exercises: [{ name: "Auszeichnungs-Runde", duration: "10 Min", desc: "Jedes Kind bekommt eine Auszeichnung: Bester Dribbler, Schnellster, Lustigster Jubel, Fairplay-Award usw.", tip: "🏅 Jedes Kind verdient Anerkennung", athletic: false }] },
         ],
       },
       {
-        day: "Mittwoch", title: "Athletik-Olympics", duration: "60 Min", icon: "🥇",
+        day: "Mittwoch", title: "Athletik-Olympics", duration: "90 Min", icon: "🥇",
         phases: [
-          { name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b", exercises: [{ name: "Olympisches Feuer", duration: "15 Min", desc: "Staffel-Lauf mit Ball als olympisches Feuer. Dramatische Musik, Kommentator (Trainer in übertriebener Stimme).", tip: "🔥 Athletik durch Theatralik!", athletic: true }] },
-          { name: "🎯 Hauptteil (35 Min)", tag: "Olympiade", tagColor: "#3b82f6", exercises: [{ name: "5 Stationen-Olympiade", duration: "35 Min", desc: "(1) Weitschuss, (2) Sprint-Slalom, (3) Jonglage-Rekord, (4) Hütchen-Köpfchen (Schaumball!), (5) Elfmeter. Punkte sammeln!", tip: "🏆 Alle Stärken werden belohnt – jeder gewinnt irgendwo", athletic: true, board: "olympia" }] },
-          { name: "🎮 Ausklang (10 Min)", tag: "Siegerehrung", tagColor: "#ec4899", exercises: [{ name: "Olympia-Siegerehrung", duration: "10 Min", desc: "Podium aus Hütchen aufstellen. Top 3 jeder Kategorie treten auf das Podium. Hymne auf dem Handy spielen. Alle applaudieren!", tip: "😂 Bestes Training-Ende überhaupt", athletic: false }] },
+          { name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b", exercises: [{ name: "Olympisches Feuer", duration: "15 Min", desc: "Staffel-Lauf mit Ball als olympisches Feuer. Dramatische Musik, Kommentator (Trainer in übertriebener Stimme).", tip: "🔥 Athletik durch Theatralik!", athletic: true }] },
+          { name: "🎯 Hauptteil (50 Min)", tag: "Olympiade", tagColor: "#3b82f6", exercises: [{ name: "5 Stationen-Olympiade", duration: "35 Min", desc: "(1) Weitschuss, (2) Sprint-Slalom, (3) Jonglage-Rekord, (4) Hütchen-Köpfchen (Schaumball!), (5) Elfmeter. Punkte sammeln!", tip: "🏆 Alle Stärken werden belohnt – jeder gewinnt irgendwo", athletic: true, board: "olympia" }] },
+          { name: "🎮 Ausklang (20 Min)", tag: "Siegerehrung", tagColor: "#ec4899", exercises: [{ name: "Olympia-Siegerehrung", duration: "10 Min", desc: "Podium aus Hütchen aufstellen. Top 3 jeder Kategorie treten auf das Podium. Hymne auf dem Handy spielen. Alle applaudieren!", tip: "😂 Bestes Training-Ende überhaupt", athletic: false }] },
         ],
       },
       {
-        day: "Freitag", title: "Großes Abschluss-Turnier", duration: "60 Min", icon: "🎉",
+        day: "Freitag", title: "Großes Abschluss-Turnier", duration: "90 Min", icon: "🎉",
         phases: [
-          { name: "🔥 Aktivierung (15 Min)", tag: "Aufwärmen", tagColor: "#f59e0b", exercises: [{ name: "Team-Aufwärmen", duration: "15 Min", desc: "Kinder wählen Mannschaftsnamen, Farben, Jubel-Ritual. Dann freies Aufwärmen.", tip: "🤝 Teamidentität stärken", athletic: false }] },
-          { name: "🎯 Hauptteil (38 Min)", tag: "Turnier", tagColor: "#3b82f6", exercises: [{ name: "4-Wochen-Abschluss-Turnier", duration: "38 Min", desc: "3 Teams à 3–4 Kinder. Rundenspiele je 8 Min. Fair Play Punkte zählen mit!", tip: "🏆 Krönung des Trainingsmonats", athletic: false }] },
-          { name: "🎮 Ausklang (7 Min)", tag: "Abschluss", tagColor: "#ec4899", exercises: [{ name: "Teamfoto + Schlachtruf", duration: "5 Min", desc: "Gemeinsames Teamfoto. Jeder sagt einen Satz zum Monat. Abschluss-Schlachtruf!", tip: "📸 Erinnerungen schaffen = Bindung ans Team", athletic: false }, { name: "Verabschiedung", duration: "2 Min", desc: "Trainer verabschiedet jedes Kind einzeln mit Handschlag.", tip: "❤️ Wertschätzung ist alles!", athletic: false }] },
+          { name: "🔥 Aktivierung (20 Min)", tag: "Aufwärmen", tagColor: "#f59e0b", exercises: [{ name: "Team-Aufwärmen", duration: "15 Min", desc: "Kinder wählen Mannschaftsnamen, Farben, Jubel-Ritual. Dann freies Aufwärmen.", tip: "🤝 Teamidentität stärken", athletic: false }] },
+          { name: "🎯 Hauptteil (50 Min)", tag: "Turnier", tagColor: "#3b82f6", exercises: [{ name: "4-Wochen-Abschluss-Turnier", duration: "38 Min", desc: "3 Teams à 3–4 Kinder. Rundenspiele je 8 Min. Fair Play Punkte zählen mit!", tip: "🏆 Krönung des Trainingsmonats", athletic: false }] },
+          { name: "🎮 Ausklang (20 Min)", tag: "Abschluss", tagColor: "#ec4899", exercises: [{ name: "Teamfoto + Schlachtruf", duration: "5 Min", desc: "Gemeinsames Teamfoto. Jeder sagt einen Satz zum Monat. Abschluss-Schlachtruf!", tip: "📸 Erinnerungen schaffen = Bindung ans Team", athletic: false }, { name: "Verabschiedung", duration: "2 Min", desc: "Trainer verabschiedet jedes Kind einzeln mit Handschlag.", tip: "❤️ Wertschätzung ist alles!", athletic: false }] },
         ],
       },
     ],
